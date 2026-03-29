@@ -1,26 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  --color-background: #F5F0EB;
+  --color-surface: #EDEAE5;
+  --color-surface-2: #E5E0D8;
+  --color-text-primary: #1A1410;
+  --color-text-secondary: #8C7B6E;
+  --color-text-tertiary: #B8ADA4;
+  --color-terra: #B5502A;
+  --color-terra-dark: #8C3D1E;
+  --color-terra-light: #D4724A;
+  --color-terra-subtle: rgba(181, 80, 42, 0.10);
+  --color-terra-border: rgba(181, 80, 42, 0.20);
+  --color-border: rgba(26, 20, 16, 0.10);
+  --color-border-strong: rgba(26, 20, 16, 0.20);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display uppercase tracking-[0.02em] leading-none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
